@@ -206,14 +206,16 @@ function resolveAllLineSuffixes(events, context) {
         size = 0
       }
 
-      if (size) {
+      // Two or more spaces directly before a line ending are kept as ordinary
+      // text: they stay in the `data` token and are not marked as a break.
+      const keepSpaces =
+        eventIndex !== events.length &&
+        !tabs &&
+        size >= constants.hardBreakPrefixSizeMin
+
+      if (size && !keepSpaces) {
         const token = {
-          type:
-            eventIndex === events.length ||
-            tabs ||
-            size < constants.hardBreakPrefixSizeMin
-              ? types.lineSuffix
-              : types.hardBreakTrailing,
+          type: types.lineSuffix,
           start: {
             _bufferIndex: index
               ? bufferIndex

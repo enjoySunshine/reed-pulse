@@ -266,17 +266,17 @@ test('heading-setext', async function (t) {
   })
 
   await t.test(
-    'should support a hard break w/ spaces in between',
+    'should keep spaces in between as text instead of a hard break',
     async function () {
       // Extra:
-      assert.equal(micromark('Foo  \nbar\n-----'), '<h2>Foo<br />\nbar</h2>')
+      assert.equal(micromark('Foo  \nbar\n-----'), '<h2>Foo  \nbar</h2>')
     }
   )
 
   await t.test(
     'should support a hard break w/ backslash in between',
     async function () {
-      assert.equal(micromark('Foo\\\nbar\n-----'), '<h2>Foo<br />\nbar</h2>')
+      assert.equal(micromark('Foo\\\nbar\n-----'), '<h2>Foo<br>\nbar</h2>')
     }
   )
 

@@ -52,7 +52,7 @@ test('character-escape', async function (t) {
   })
 
   await t.test('should escape a line break', async function () {
-    assert.equal(micromark('foo\\\nbar'), '<p>foo<br />\nbar</p>')
+    assert.equal(micromark('foo\\\nbar'), '<p>foo<br>\nbar</p>')
   })
 
   await t.test('should not escape in text code', async function () {

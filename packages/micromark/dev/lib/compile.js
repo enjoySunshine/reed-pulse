@@ -1020,7 +1020,7 @@ export function compile(options) {
    * @type {Handle}
    */
   function onexithardbreak() {
-    tag('<br />')
+    tag('<br>')
   }
 
   /**

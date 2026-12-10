@@ -4,48 +4,51 @@ import {micromark} from 'micromark'
 
 test('hard-break', async function (t) {
   await t.test(
-    'should support two trailing spaces to form a hard break',
+    'should keep two trailing spaces as text instead of a hard break',
     async function () {
-      assert.equal(micromark('foo  \nbaz'), '<p>foo<br />\nbaz</p>')
+      assert.equal(micromark('foo  \nbaz'), '<p>foo  \nbaz</p>')
     }
   )
 
   await t.test(
     'should support a backslash to form a hard break',
     async function () {
-      assert.equal(micromark('foo\\\nbaz'), '<p>foo<br />\nbaz</p>')
+      assert.equal(micromark('foo\\\nbaz'), '<p>foo<br>\nbaz</p>')
     }
   )
 
-  await t.test('should support multiple trailing spaces', async function () {
-    assert.equal(micromark('foo       \nbaz'), '<p>foo<br />\nbaz</p>')
-  })
+  await t.test(
+    'should keep multiple trailing spaces as text',
+    async function () {
+      assert.equal(micromark('foo       \nbaz'), '<p>foo       \nbaz</p>')
+    }
+  )
 
   await t.test(
-    'should support leading spaces after a trailing hard break',
+    'should keep leading spaces after a trailing line suffix',
     async function () {
-      assert.equal(micromark('foo  \n     bar'), '<p>foo<br />\nbar</p>')
+      assert.equal(micromark('foo  \n     bar'), '<p>foo  \nbar</p>')
     }
   )
 
   await t.test(
     'should support leading spaces after an escape hard break',
     async function () {
-      assert.equal(micromark('foo\\\n     bar'), '<p>foo<br />\nbar</p>')
+      assert.equal(micromark('foo\\\n     bar'), '<p>foo<br>\nbar</p>')
     }
   )
 
   await t.test(
-    'should support trailing hard breaks in emphasis',
+    'should keep trailing spaces as text in emphasis',
     async function () {
-      assert.equal(micromark('*foo  \nbar*'), '<p><em>foo<br />\nbar</em></p>')
+      assert.equal(micromark('*foo  \nbar*'), '<p><em>foo  \nbar</em></p>')
     }
   )
 
   await t.test(
     'should support escape hard breaks in emphasis',
     async function () {
-      assert.equal(micromark('*foo\\\nbar*'), '<p><em>foo<br />\nbar</em></p>')
+      assert.equal(micromark('*foo\\\nbar*'), '<p><em>foo<br>\nbar</em></p>')
     }
   )
 
@@ -110,9 +113,9 @@ test('hard-break', async function (t) {
   })
 
   await t.test(
-    'should support a hard break after a replacement character',
+    'should keep trailing spaces as text after a replacement character',
     async function () {
-      assert.equal(micromark('aaa\0  \nbb'), '<p>aaa�<br />\nbb</p>')
+      assert.equal(micromark('aaa\0  \nbb'), '<p>aaa�  \nbb</p>')
     }
   )
 
@@ -123,9 +126,12 @@ test('hard-break', async function (t) {
     }
   )
 
-  await t.test('should support a hard break after a span', async function () {
-    assert.equal(micromark('*a*  \nbb'), '<p><em>a</em><br />\nbb</p>')
-  })
+  await t.test(
+    'should keep trailing spaces as text after a span',
+    async function () {
+      assert.equal(micromark('*a*  \nbb'), '<p><em>a</em>  \nbb</p>')
+    }
+  )
 
   await t.test('should support a line suffix after a span', async function () {
     assert.equal(micromark('*a*\t\nbb'), '<p><em>a</em>\nbb</p>')
